@@ -1,0 +1,23 @@
+{
+  "name": "copeba-cancelar-tarjeta",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/construir.js",
+    "local": "node scripts/construir.js && node scripts/local.js",
+    "reenviar": "node --env-file=.env scripts/reenviar.js",
+    "test": "node scripts/construir.js && node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5"
+  }
+}
