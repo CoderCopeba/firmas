@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001c6b">
+  <title>Cancelar mi tarjeta | Cooperativa COPEBA, R.L.</title>
+  <link rel="icon" href="assets/icono.png" type="image/png">
+  <link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+<header class="cabecera">
+  <img src="assets/logo.png" width="900" height="293" alt="Cooperativa COPEBA, R.L. Si ahorras hoy, tendrás para mañana">
+</header>
+
+<main>
+  <div class="intro">
+    <h1 id="titulo" tabindex="-1">Solicita la cancelación de tu tarjeta</h1>
+    <p id="bajada">Completa tus datos, acepta los términos y firma en línea. La cooperativa verificará tu identidad antes de cancelar la tarjeta.</p>
+  </div>
+
+  <ol class="pasos" aria-label="Avance">
+    <li aria-current="step">Completar</li>
+    <li>Revisar</li>
+    <li>Listo</li>
+  </ol>
+
+  <noscript><p class="aviso aviso-error">Para firmar en línea necesitas activar JavaScript en tu navegador.</p></noscript>
+  <p class="aviso" id="aviso-demo" hidden><strong>Vista previa.</strong> Puedes probar el formulario, pero desde esta dirección las solicitudes no se envían ni se guardan.</p>
+  <p class="aviso aviso-error" id="error-general" role="alert" hidden></p>
+
+  <form id="formulario" action="api/enviar" method="post" novalidate>
+    <input type="hidden" name="csrf">
+    <input type="hidden" name="clave_envio">
+    <input type="hidden" name="terminos_huella" value="147ddb1e88337e9d6bef6266c2d2c6fa6d4e747a0aa371a6bf7481013a4fe3f5">
+    <div class="trampa" aria-hidden="true">
+      <label for="sitio_web">No llenes este campo</label>
+      <input id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+    </div>
+
+    <section class="tarjeta" aria-labelledby="t-datos">
+      <h2 id="t-datos">Tus datos</h2>
+      <div class="rejilla">
+        <div class="campo ancho">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" autocomplete="name" maxlength="120" required aria-describedby="e-nombre">
+          <p class="error" id="e-nombre"></p>
+        </div>
+        <div class="campo">
+          <label for="dpi">DPI</label>
+          <input id="dpi" name="dpi" inputmode="numeric" autocomplete="off" data-digitos="13" required aria-describedby="a-dpi e-dpi">
+          <p class="ayuda" id="a-dpi">13 dígitos</p>
+          <p class="error" id="e-dpi"></p>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" data-digitos="8" required aria-describedby="a-telefono e-telefono">
+          <p class="ayuda" id="a-telefono">8 dígitos</p>
+          <p class="error" id="e-telefono"></p>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" maxlength="190" required aria-describedby="a-correo e-correo">
+          <p class="ayuda" id="a-correo">Aquí recibirás la confirmación</p>
+          <p class="error" id="e-correo"></p>
+        </div>
+        <div class="campo">
+          <label for="tarjeta">Últimos 4 dígitos de la tarjeta</label>
+          <input id="tarjeta" name="tarjeta" inputmode="numeric" autocomplete="off" maxlength="4" required aria-describedby="a-tarjeta e-tarjeta">
+          <p class="ayuda" id="a-tarjeta">Solo los últimos 4</p>
+          <p class="error" id="e-tarjeta"></p>
+        </div>
+      </div>
+      <p class="aviso">Nunca escribas aquí el número completo de tu tarjeta, el CVV, el PIN ni contraseñas. No los necesitamos.</p>
+    </section>
+
+    <section class="tarjeta">
+      <div class="campo">
+        <label for="motivo" class="como-titulo">Motivo de la cancelación <span>(opcional)</span></label>
+        <textarea id="motivo" name="motivo" rows="3" maxlength="500" aria-describedby="e-motivo"></textarea>
+        <p class="error" id="e-motivo"></p>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="t-terminos">
+      <h2 id="t-terminos">Términos</h2>
+      <div class="terminos" tabindex="0" role="region" aria-labelledby="t-terminos"><!--TERMINOS-->
+<p><strong>BORRADOR: pendiente de revisión legal</strong></p>
+<h3>1. Qué solicita</h3>
+<p>Con este formulario, la persona asociada solicita a Cooperativa COPEBA, R.L. la cancelación de la tarjeta identificada por sus últimos cuatro dígitos.</p>
+<h3>2. Esto es una solicitud</h3>
+<p>Enviar el formulario no cancela la tarjeta de forma inmediata ni automática. La cancelación se completará cuando la cooperativa verifique la identidad de la persona solicitante.</p>
+<h3>3. Verificación de identidad</h3>
+<p>La cooperativa podrá comunicarse por el teléfono o correo indicados para verificar la identidad. Medio y procedimiento de verificación: [PENDIENTE DE DEFINIR].</p>
+<h3>4. Saldos, cargos y plazos</h3>
+<p>Tratamiento de saldos o consumos pendientes: [PENDIENTE DE DEFINIR]. Cargos aplicables: [PENDIENTE DE DEFINIR]. Plazo de atención: [PENDIENTE DE DEFINIR].</p>
+<h3>5. Veracidad de los datos</h3>
+<p>La persona solicitante declara que los datos son verdaderos, que es titular de la tarjeta y que la firma incluida es suya.</p>
+<h3>6. Uso de los datos</h3>
+<p>Los datos, la firma, la fecha y hora, la dirección IP y el navegador se guardan para tramitar esta solicitud y dejar constancia de ella. Tiempo de conservación y forma de ejercer derechos sobre los datos: [PENDIENTE DE DEFINIR].</p>
+<h3>7. Seguridad</h3>
+<p>Este formulario nunca pide el número completo de la tarjeta, el CVV, el PIN ni contraseñas.</p>
+<h3>8. Consultas</h3>
+<p>Canal de atención: [PENDIENTE DE DEFINIR].</p>
+<!--/TERMINOS--></div>
+      <div class="campo">
+        <label class="casilla">
+          <input type="checkbox" id="acepto" name="acepto" value="1" required aria-describedby="e-acepto">
+          <span>Acepto los términos y solicito la cancelación de mi tarjeta</span>
+        </label>
+        <p class="error" id="e-acepto"></p>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="t-firma">
+      <h2 id="t-firma" tabindex="-1">Tu firma</h2>
+      <div class="pestanas" role="tablist" aria-labelledby="t-firma">
+        <button type="button" role="tab" id="tab-dibujada" aria-controls="panel-dibujada" aria-selected="true">Dibujar</button>
+        <button type="button" role="tab" id="tab-escrita" aria-controls="panel-escrita" aria-selected="false" tabindex="-1">Escribir</button>
+        <button type="button" role="tab" id="tab-subida" aria-controls="panel-subida" aria-selected="false" tabindex="-1">Subir</button>
+      </div>
+
+      <div role="tabpanel" id="panel-dibujada" aria-labelledby="tab-dibujada">
+        <p class="ayuda" id="a-lienzo">Firma con el dedo o el mouse. Si usas teclado, elige Escribir.</p>
+        <div class="lienzo"><canvas id="lienzo" role="img" aria-label="Área para dibujar la firma" aria-describedby="a-lienzo"></canvas></div>
+        <div class="acciones">
+          <button type="button" class="boton claro" id="deshacer" disabled>Deshacer</button>
+          <button type="button" class="boton claro" id="borrar" disabled>Borrar</button>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-escrita" aria-labelledby="tab-escrita" hidden>
+        <div class="campo">
+          <label for="texto-firma">Nombre para la firma</label>
+          <input id="texto-firma" maxlength="60" autocomplete="off">
+        </div>
+        <fieldset class="estilos">
+          <legend>Estilo de letra</legend>
+          <label><input type="radio" name="estilo" value="Caveat" checked><span class="letra letra-1" data-muestra>Tu nombre</span></label>
+          <label><input type="radio" name="estilo" value="Dancing Script"><span class="letra letra-2" data-muestra>Tu nombre</span></label>
+          <label><input type="radio" name="estilo" value="Great Vibes"><span class="letra letra-3" data-muestra>Tu nombre</span></label>
+        </fieldset>
+      </div>
+
+      <div role="tabpanel" id="panel-subida" aria-labelledby="tab-subida" hidden>
+        <div class="campo">
+          <label for="archivo">Imagen de tu firma</label>
+          <input type="file" id="archivo" accept="image/png,image/jpeg" aria-describedby="a-archivo">
+          <p class="ayuda" id="a-archivo">PNG o JPG, máximo 2 MB. Mejor sobre papel blanco y con buena luz.</p>
+        </div>
+      </div>
+
+      <p class="error" id="e-firma" role="alert"></p>
+      <figure class="vista" id="vista" hidden>
+        <figcaption>Así quedará tu firma</figcaption>
+        <img id="vista-img" alt="Vista previa de tu firma">
+      </figure>
+    </section>
+
+    <button type="submit" class="boton principal">Revisar solicitud</button>
+  </form>
+
+  <section class="tarjeta" id="resumen" hidden>
+    <dl id="resumen-datos"></dl>
+    <figure class="vista">
+      <figcaption>Firma</figcaption>
+      <img id="resumen-firma" alt="Tu firma">
+    </figure>
+    <p class="aceptado">Aceptaste los términos y solicitas la cancelación de tu tarjeta.</p>
+    <div class="acciones finales">
+      <button type="button" class="boton claro" id="corregir">Corregir datos</button>
+      <button type="button" class="boton principal" id="enviar">Enviar solicitud</button>
+    </div>
+  </section>
+
+  <section class="tarjeta listo" id="listo" hidden>
+    <p>Número de solicitud</p>
+    <p class="numero" id="numero"></p>
+    <p>Guarda este número para dar seguimiento. También enviaremos una confirmación a <strong id="listo-correo"></strong>.</p>
+  </section>
+</main>
+
+<!-- Datos tomados de copeba.com.gt el 23/12/2026 -->
+<footer class="pie">
+  <div>
+    <p class="nombre">Cooperativa COPEBA, R.L.</p>
+    <p>Oficinas centrales: Calle principal, Aldea Barraneché, Totonicapán</p>
+    <p>PBX: <a href="tel:+50279631100">7963-1100</a></p>
+    <p>Correo: <a href="mailto:info@copeba.com.gt">info@copeba.com.gt</a></p>
+    <p>Sitio oficial: <a href="https://copeba.com.gt/">copeba.com.gt</a></p>
+  </div>
+</footer>
+
+<script src="assets/vendor/signature_pad.umd.min.js" defer></script>
+<script src="assets/firma.js" defer></script>
+<script src="assets/formulario.js" defer></script>
+</body>
+</html>
